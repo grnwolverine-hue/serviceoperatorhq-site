@@ -6,7 +6,8 @@ import html, pathlib
 STORE = "https://serviceoperatorhq.gumroad.com"
 UTM = "?utm_source=serviceoperatorhq.com&utm_medium=website&utm_campaign=site"
 
-# Live on Gumroad, $39 USD each (store checked Dec 23, 2026)
+# Live on Gumroad, $39 USD each (store checked Dec 28, 2026: all 14 live)
+SOON = []  # kits built but not on Gumroad yet; shown as Coming soon
 LIVE = [
     ("trades", "trades-business-kit", "Trades",
      "For handymen, small contractors and property maintenance companies.",
@@ -26,32 +27,28 @@ LIVE = [
     ("house-painting", "house-painting-business-kit", "House Painting",
      "Interior, exterior, cabinets, deck and fence stain, tenant turnovers.",
      "Paint estimator turns wall area and coats into gallons and painter hours."),
-]
-
-# Built, not on Gumroad yet (Dec 23, 2026). Shown as "Coming soon" with no buy link.
-SOON = [
-    ("mobile-auto-detailing", "Mobile Auto Detailing",
+    ("mobile-auto-detailing", "mobile-detailing-business-kit", "Mobile Auto Detailing",
      "Full details, interiors, maintenance washes, coatings, fleet and dealer prep.",
      "Quote packages by vehicle size. Maintenance clients land on each van's schedule."),
-    ("dog-walking-pet-sitting", "Dog Walking & Pet Sitting",
+    ("dog-walking-pet-sitting", "dog-walking-pet-sitting-business-kit", "Dog Walking & Pet Sitting",
      "Walks, drop-ins and overnights.",
      "Price every walk, visit and overnight. Daily regulars fill each walker's day."),
-    ("plumbing", "Plumbing",
+    ("plumbing", "plumbing-business-kit", "Plumbing",
      "Drains, water heaters, leaks, sump and sewer, emergency calls, backflow testing.",
      "Quote from a flat-rate price book and charge properly for after-hours calls."),
-    ("hvac", "HVAC",
+    ("hvac", "hvac-business-kit", "HVAC",
      "Tune-ups, maintenance agreements, repairs, furnace, AC and heat pump installs.",
      "Spring and fall maintenance agreements land on each tech's schedule."),
-    ("carpet-upholstery", "Carpet & Upholstery",
+    ("carpet-upholstery", "carpet-upholstery-cleaning-business-kit", "Carpet & Upholstery",
      "Carpet, upholstery, area rugs, pet odour, rental turnovers, water extraction.",
      "Quote by the room, step, piece or square foot. Schedule your trucks."),
-    ("pest-control", "Pest Control",
+    ("pest-control", "pest-control-business-kit", "Pest Control",
      "General pest, ants, wasps, rodents, bed bugs, quarterly home plans, commercial.",
      "Price treatments and plans the same way. A 17th tab logs every product application."),
-    ("electrical", "Electrical",
+    ("electrical", "electrical-contractor-business-kit", "Electrical",
      "Service calls, pot lights, new circuits, panel upgrades, EV chargers, reno wiring.",
      "Quote from your own flat-rate price book. Track permits and inspections in one place."),
-    ("junk-removal", "Junk Removal",
+    ("junk-removal", "junk-removal-business-kit", "Junk Removal",
      "Household junk, cleanouts, construction debris, hot tub and shed removal.",
      "Quote by the truck load and see what dump fees eat from each job."),
 ]
@@ -282,7 +279,7 @@ footer a{{color:#dbe5ee}}
 <section class="band alt" id="kits">
   <div class="wrap">
     <h2>Pick the kit for your trade</h2>
-    <p class="lead soft">14 trades, one price. Each kit has the same core tabs, with prices, job types and quote helpers set up for that kind of work. Six are ready to download now, and the rest are coming soon.</p>
+    <p class="lead soft">14 trades, one price. Each kit has the same core tabs, with prices, job types and quote helpers set up for that kind of work. All 14 are ready to download now.</p>
     <div class="kits">
 {chr(10).join(kit_card(*k) for k in LIVE)}
 {chr(10).join(soon_card(*k) for k in SOON)}
